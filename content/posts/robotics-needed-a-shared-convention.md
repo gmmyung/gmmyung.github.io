@@ -201,13 +201,7 @@ Ubuntu 20.04 was released in April 2020, and its standard support ended on May 3
 
 There are legitimate reasons to maintain an old operating system. Industrial deployments value stability, hardware certification takes time, and a robot in the field should not be upgraded casually.
 
-That is not usually what I see in research repositories. Instead of a controlled product lifecycle, the README says only that Ubuntu 20.04 was tested and other versions may not work. Often, the Dockerfile begins with:
-
-```dockerfile
-FROM ubuntu:20.04
-```
-
-The container that was supposed to solve portability simply preserves the old operating system. One vendor SDK, CUDA version, simulator plugin, abandoned dependency, or ROS distribution never moved forward. Because the robot is built as one coupled workspace, that oldest requirement can hold back the whole stack.
+That is not usually what I see in research repositories. Instead of a controlled product lifecycle, the README says only that Ubuntu 20.04 was tested and other versions may not work.
 
 When a messaging and integration framework determines the operating system of the entire robot, it is no longer merely middleware.
 
