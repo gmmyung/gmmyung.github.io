@@ -173,6 +173,12 @@ The differentiation pass works on Knok's graph IR before MLIR lowering. It produ
 
 It is not a complete training framework. There are no optimizers, parameter containers, data loaders, or eager execution. The current goal is a differentiable static graph compiler.
 
+## Examples
+
+[knok-demo](https://github.com/gmmyung/knok-demo) is an interactive `egui` application that runs fixed `1024 x 1024` graphs for Mandelbrot rendering, heat diffusion, wave simulation, Conway's Game of Life, and particle interaction. It includes a plain `ndarray` CPU implementation for comparison and can build Knok variants for LLVM CPU, Metal, Vulkan, and CUDA. It is mainly a demonstration that compiled graphs can sit inside an ordinary Rust GUI application rather than a standalone model runner.
+
+[knok-mnist-training](https://github.com/gmmyung/knok-mnist-training) dogfoods the autograd path by training a fixed-shape MNIST MLP. Cargo builds one graph for inference and another for the scalar loss and parameter gradients. The surrounding training loop is normal Rust: it parses the dataset, shuffles batches, applies SGD updates, and calls the compiled graphs. There is also an `egui` binary for training the model and testing mouse-drawn digits. It is a small example, but it shows the intended split: Knok compiles the numerical graph while the rest of the application remains ordinary Rust code.
+
 ## Current limitations
 
 Compiler distribution and caching need more work. Operator and gradient coverage are incomplete. Dynamic shapes are outside the current typed frontend. External MLIR files can be compiled through the same wrapper-generation path, but there is no general ONNX or PyTorch importer yet.
